@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة العملاء - إدارة المطبعة</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- إضافة هذه المكتبات في قسم head -->
+<!-- في قسم head من ملف clients.html -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <style>
+        /* تنسيقات مخصصة لصفحة العملاء */
+        .clients-container {
+            padding: 20px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .section-header h2 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #D6B54F, #EFD872);
+            color: #2c3e50;
+            font-weight: bold;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1rem;
+        }
+        
+        .btn-primary:hover {
+            opacity: 0.9;
+        }
+        
+        .client-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .client-card h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .data-table th {
+            background-color: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+            text-align: center;
+        }
+        
+        .data-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .data-table tr:hover {
+            background-color: rgba(214, 181, 79, 0.05);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .edit-client {
+            background-color: #4CAF50;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .edit-client:hover {
+            background-color: #45a049;
+        }
+        
+        .show-orders {
+            background-color: #2196F3;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .show-orders:hover {
+            background-color: #0b7dda;
+        }
+        
+        .no-data {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .data-table {
+                font-size: 0.9rem;
+            }
+            
+            .btn-primary {
+                width: 100%;
+                margin-bottom: 15px;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+</head>
+<body class="dashboard">
+    <div class="top-bar">
+        <div class="logo-container">
+            <button class="toggle-sidebar">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo"><img src="images/جولد.png" alt="" width="80px"></div>
+            <div class="app-title">إدارة المطبعة</div>
+        </div>
+        <div class="user-controls">
+            <div class="user-info">
+                <span>مرحباً، المدير</span>
+            </div>
+            <button class="btn btn-secondary" id="logout">
+                <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+            </button>
+        </div>
+    </div>
+    <div class="sidebar">
+        <nav class="nav-menu">
+            <a href="dashboard.html">
+                <i class="fas fa-home"></i> الرئيسية
+            </a>
+            <a href="orders.html">
+                <i class="fas fa-file-invoice"></i> إدارة الأوامر
+            </a>
+            <a href="expenses.html">
+                <i class="fas fa-money-bill-wave"></i> المصروفات
+            </a>
+            <a href="payments.html" >
+    <i class="fas fa-money-bill-wave"></i> إدارة المدفوعات
+</a>
+            <a href="reports.html">
+                <i class="fas fa-chart-bar"></i> التقارير
+            </a>
+            <a href="clients.html" class="active">
+                <i class="fas fa-users"></i> العملاء
+            </a>
+        </nav>
+    </div>
+    
+    <div class="main-content">
+        <div class="page-header">
+            <h1>إدارة العملاء</h1>
+        </div>
+        
+        <div class="clients-container">
+            <div class="section-header">
+                <h2>العملاء الدائمين</h2>
+                <button id="addClientBtn" class="btn-primary">
+                    <i class="fas fa-plus-circle"></i> إضافة عميل جديد
+                </button>
+            </div>
+            
+            <div class="client-card">
+                <table id="regularClientsTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>الاسم</th>
+                            <th>رقم الهاتف</th>
+                            <th>رصيد الحساب</th>
+                            <th>إجمالي الطلبات</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="5" class="no-data">لا توجد عملاء دائمين</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="section-header">
+                <h2>جميع العملاء</h2>
+            </div>
+            
+            <div class="client-card">
+                <table id="allClientsTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>الاسم</th>
+                            <th>رقم الهاتف</th>
+                            <th>رصيد الحساب</th>
+                            <th>إجمالي الطلبات</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="5" class="no-data">لا توجد عملاء</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/auth.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/clients.js"></script>
+    <script src="js/sidebar.js"></script>
+    
+</body>
+</html>

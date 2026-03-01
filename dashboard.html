@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - إدارة المطبعة</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+        <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">   
+</head>
+<body class="dashboard">
+    <div class="top-bar">
+        <div class="logo-container">
+            <button class="toggle-sidebar">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo"><img src="images/جولد.png" alt="" width="80px"></div>
+            <div class="app-title">إدارة المطبعة</div>
+        </div>
+        <div class="user-controls">
+            <div class="user-info">
+                <span>مرحباً، المدير</span>
+            </div>
+            <button class="btn btn-secondary" id="logout">
+                <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+            </button>
+        </div>
+    </div>
+    <div class="sidebar">
+        <nav class="nav-menu">
+            <a href="dashboard.html" class="active">
+                <i class="fas fa-home"></i> الرئيسية
+            </a>
+            <a href="orders.html">
+                <i class="fas fa-file-invoice"></i> إدارة الأوامر
+            </a>
+            <a href="expenses.html">
+                <i class="fas fa-money-bill-wave"></i> المصروفات
+            </a>
+            <a href="payments.html" >
+    <i class="fas fa-money-bill-wave"></i> إدارة المدفوعات
+</a>
+            <a href="reports.html">
+                <i class="fas fa-chart-bar"></i> التقارير
+            </a>
+            <a href="clients.html">
+                <i class="fas fa-users"></i> العملاء
+            </a>
+        </nav>
+    </div>
+    
+    <div class="main-content">
+        <div class="page-header">
+            <h1>لوحة التحكم</h1>
+        </div>
+        <div class="stats">
+            <div class="stat-card">
+                <h3>الأوامر اليوم</h3>
+                <p id="todayOrders">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>إجمالي المبيعات</h3>
+                <p id="totalSales">0 ج.م</p>
+            </div>
+            <div class="stat-card">
+                <h3>المصروفات</h3>
+                <p id="totalExpenses">0 ج.م</p>
+            </div>
+        </div>
+    </div>
+    <script src="js/auth.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script>
+        document.getElementById("logout").addEventListener("click", function() {
+            localStorage.removeItem("loggedIn");
+            window.location.href = "index.html";
+        });
+
+        // عرض الإحصائيات
+        document.addEventListener("DOMContentLoaded", function() {
+            const orders = getOrders();
+            const expenses = getExpenses();
+            
+            // الأوامر اليوم
+            const today = new Date().toISOString().split('T')[0];
+            const todayOrders = orders.filter(order => order.date === today).length;
+            document.getElementById("todayOrders").textContent = todayOrders;
+            
+            // إجمالي المبيعات
+            const totalSales = orders.reduce((sum, order) => {
+                return sum + order.items.reduce((orderSum, item) => {
+                    return orderSum + (item.totalPrice || 0);
+                }, 0);
+            }, 0);
+            document.getElementById("totalSales").textContent = totalSales.toFixed(2) + " ج.م";
+            
+            // إجمالي المصروفات
+            const totalExpenses = expenses.reduce((sum, expense) => sum + (expense.amount || 0), 0);
+            document.getElementById("totalExpenses").textContent = totalExpenses.toFixed(2) + " ج.م";
+        });
+
+        function getOrders() {
+            try {
+                return JSON.parse(localStorage.getItem("printShopOrders")) || [];
+            } catch (e) {
+                console.error("Error loading orders:", e);
+                return [];
+            }
+        }
+
+        function getExpenses() {
+            try {
+                return JSON.parse(localStorage.getItem("printShopExpenses")) || [];
+            } catch (e) {
+                console.error("Error loading expenses:", e);
+                return [];
+            }
+        }
+    </script>
+    
+</body>
+</html>

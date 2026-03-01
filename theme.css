@@ -1,0 +1,79 @@
+/* theme.css */
+:root {
+  /* الثيم الفاتح */
+  --gold-light: #EFD872;
+  --gold-dark: #D6B54F;
+  --light-primary: #3498db;
+  --light-secondary: #2c3e50;
+  --light-bg: #f5f5f5;
+  --light-text: #333;
+  --light-sidebar: #2c3e50;
+  --light-sidebar-text: #fff;
+  --light-card: #fff;
+  
+  /* الثيم الداكن */
+  --dark-primary: #2980b9;
+  --dark-secondary: #34495e;
+  --dark-bg: #1a1a1a;
+  --dark-text: #ecf0f1;
+  --dark-sidebar: #1e272e;
+  --dark-sidebar-text: #ecf0f1;
+  --dark-card: #2d3436;
+}
+
+body.light-theme {
+  --light-primary: #3498db;
+  --light-secondary: #2c3e50;
+  --light-accent: var(--gold-dark); /* إضافة لمسة ذهبية */
+  --primary: var(--light-primary);
+  --secondary: var(--light-secondary);
+  --bg: var(--light-bg);
+  --text: var(--light-text);
+  --sidebar: var(--light-sidebar);
+  --sidebar-text: var(--light-sidebar-text);
+  --card: var(--light-card);
+}
+
+body.dark-theme {
+  --dark-primary: #2980b9;
+  --dark-secondary: #34495e;
+  --dark-accent: var(--gold-light); /* إضافة لمسة ذهبية */
+  --primary: var(--dark-primary);
+  --secondary: var(--dark-secondary);
+  --bg: var(--dark-bg);
+  --text: var(--dark-text);
+  --sidebar: var(--dark-sidebar);
+  --sidebar-text: var(--dark-sidebar-text);
+  --card: var(--dark-card);
+}
+/* إضافة تأثيرات الذهب */
+.gold-stroke {
+  position: relative;
+}
+
+.gold-stroke::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  right: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+  border-radius: 2px;
+}
+
+.gold-btn {
+  background: linear-gradient(145deg, var(--gold-dark), var(--gold-light));
+  color: #333;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 20px;
+  font-weight: bold;
+  box-shadow: 0 2px 5px rgba(214, 181, 79, 0.3);
+  transition: all 0.3s ease;
+}
+
+.gold-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(214, 181, 79, 0.4);
+}
